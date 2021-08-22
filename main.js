@@ -1,25 +1,36 @@
 // Modules to control application life and create native browser window
-const { app, BrowserWindow } = require('electron')
+const { app, BrowserWindow, screen } = require('electron')
 const path = require('path')
 
 function createWindow() {
-  // Create the browser window.
   const mainWindow = new BrowserWindow({
-    // width: 800,
-    // height: 600,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js')
     },
     fullscreen: true,
-    backgroundColor: 'black',
+    backgroundColor: 'black', skipTaskbar: true, alwaysOnTop: true,
   })
 
+  const pt = screen.getCursorScreenPoint();
+
   // and load the index.html of the app.
-  mainWindow.loadFile('index.html')
+  mainWindow.loadFile('index.html', {
+    hash: JSON.stringify(pt),
+  });
 
   // Open the DevTools.
-  // mainWindow.webContents.openDevTools()
+  mainWindow.webContents.openDevTools({
+    mode: "bottom"
+  })
 }
+
+// // wait until ready event is fired
+// app.on('ready', function () {
+
+//   // get the mouse position
+//   let mousePos = electron.screen.getCursorScreenPoint();
+//   console.log(mousePos);
+// });
 
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
