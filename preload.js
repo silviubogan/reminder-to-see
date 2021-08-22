@@ -32,17 +32,11 @@ window.addEventListener("mousemove", (e) => {
     x: e.pageX,
     y: e.pageY
   };
-  // changePosition(pt);
+  changePosition(pt);
 });
 
 window.addEventListener("mousedown", (e) => {
   window.close();
-  // const pt = {
-  //   x: e.clientX,
-  //   y: e.clientY
-  // };
-  // w.style.left = Math.min(br.width - r.width, Math.max(0, pt.x - r.width / 2)) + "px";
-  // w.style.top = Math.min(br.height - r.height, Math.max(0, pt.y - r.height / 2)) + "px";
 });
 
 window.addEventListener("keydown", () => {
