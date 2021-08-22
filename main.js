@@ -19,9 +19,9 @@ function createWindow() {
   });
 
   // Open the DevTools.
-  mainWindow.webContents.openDevTools({
-    mode: "bottom"
-  })
+  // mainWindow.webContents.openDevTools({
+  //   mode: "bottom"
+  // })
 }
 
 // // wait until ready event is fired
