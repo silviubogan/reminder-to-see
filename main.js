@@ -67,7 +67,7 @@ function createWindow() {
 
     // Open the DevTools.
     // mainWindow.webContents.openDevTools({
-    //   mode: "bottom"
+    //   mode: "right"
     // })
   }
 }
