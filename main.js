@@ -1,27 +1,75 @@
 // Modules to control application life and create native browser window
-const { app, BrowserWindow, screen } = require('electron')
+const { app, BrowserWindow, screen, ipcMain } = require('electron')
 const path = require('path')
+const chokidar = require('chokidar');
+
+const maxSecs = 5;
+let interval = null;
+let lastKeyboardUsage;
+const watcher = chokidar.watch("/home/silviub/logkeys.log");
+
+const fn = () => {
+  lastKeyboardUsage = new Date();
+  // console.log("last keyboard usage:", lastKeyboardUsage.toISOString());
+  clearInterval(interval);
+  interval = setInterval(() => {
+    if (BrowserWindow.getAllWindows().length === 0) createWindow()
+  }, maxSecs * 3 * 1000);
+};
+
+fn();
+watcher.on('change', () => {
+  fn();
+});
+
+// let skipped = false;
+
+// ipcMain.on("asynchronous-message", (event, arg) => {
+//   console.log(arg);
+//   event.reply("asynchronous-reply", "pong");
+// });
+
+// ipcMain.on("synchronous-message", (event, arg) => {
+//   if (arg === "ping") {
+//     skipped = true;
+//   }
+//   event.returnValue = 'pong';
+// });
+
 
 function createWindow() {
-  const mainWindow = new BrowserWindow({
-    webPreferences: {
-      preload: path.join(__dirname, 'preload.js')
-    },
-    fullscreen: true,
-    backgroundColor: 'black', skipTaskbar: true, alwaysOnTop: true,
-  })
+  const d = new Date(lastKeyboardUsage);
+  d.setSeconds(d.getSeconds() + maxSecs);
+  // console.log("should not show popup???:", d < new Date());
+  // d.setSeconds(d.getSeconds() + 15);
+  if (d < new Date()) {
+    // if 15 secs have not passed yet since the last keyboard usage
+    // } else {
+    // if (lastKeyboardUsage) {
+    //   skipped = false;
+    //   return;
+    // }
 
-  const pt = screen.getCursorScreenPoint();
+    const mainWindow = new BrowserWindow({
+      webPreferences: {
+        preload: path.join(__dirname, 'preload.js')
+      },
+      fullscreen: true,
+      backgroundColor: 'black', skipTaskbar: true, alwaysOnTop: true,
+    })
 
-  // and load the index.html of the app.
-  mainWindow.loadFile('index.html', {
-    hash: JSON.stringify(pt),
-  });
+    const pt = screen.getCursorScreenPoint();
 
-  // Open the DevTools.
-  // mainWindow.webContents.openDevTools({
-  //   mode: "bottom"
-  // })
+    // and load the index.html of the app.
+    mainWindow.loadFile('index.html', {
+      hash: JSON.stringify(pt),
+    });
+
+    // Open the DevTools.
+    // mainWindow.webContents.openDevTools({
+    //   mode: "bottom"
+    // })
+  }
 }
 
 // // wait until ready event is fired
@@ -36,11 +84,11 @@ function createWindow() {
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(() => {
-  createWindow()
+  // createWindow()
 
-  setInterval(() => {
-    if (BrowserWindow.getAllWindows().length === 0) createWindow()
-  }, 15000);
+  // interval = setInterval(() => {
+  //   if (BrowserWindow.getAllWindows().length === 0) createWindow()
+  // }, 15000);
 
   app.on('activate', function () {
     // On macOS it's common to re-create a window in the app when the

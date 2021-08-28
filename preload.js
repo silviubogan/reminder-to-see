@@ -1,9 +1,23 @@
+// const { electron } = require("process");
+// const { ipcRenderer } = require("electron");
+
+// console.log(ipcRenderer.sendSync("synchronous-message", "ping"));
+
+// ipcRenderer.on("asynchronous-reply", (event, arg) => {
+//   console.log(arg);
+// });
+
+// ipcRenderer.send("asynchronous-message", "ping");
+
 let w, r, br;
 
 // All of the Node.js APIs are available in the preload process.
 // It has the same sandbox as a Chrome extension.
 window.addEventListener('DOMContentLoaded', () => {
-
+  w = document.getElementById("wrapper");
+  r = w.getBoundingClientRect();
+  w.style.left = Math.min(window.outerWidth - r.width, Math.max(0, window.outerWidth / 2 - r.width / 2)) + "px";
+  w.style.top = Math.min(window.outerHeight - r.height, Math.max(0, window.outerHeight / 2 - r.height / 2)) + "px";
 });
 
 const changePosition = (pt) => {
@@ -12,7 +26,6 @@ const changePosition = (pt) => {
 };
 
 window.addEventListener("load", () => {
-  w = document.getElementById("wrapper");
   r = w.getBoundingClientRect();
   br = document.body.getBoundingClientRect();
 
@@ -40,6 +53,10 @@ window.addEventListener("mousedown", (e) => {
 });
 
 window.addEventListener("keydown", () => {
+  // contextBridge.exposeInMainWorld('myAPI', {
+  //   someKeyDown: true
+  // });
+  // ipcRenderer.sendSync("synchronous-message", "ping")
   window.close();
 });
 
