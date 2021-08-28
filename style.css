@@ -20,4 +20,19 @@ div#wrapper {
   font-size: 80pt;
   width: fit-content;
   box-sizing: border-box;
+  animation: 60s ease-in zoomIn;
+  animation-play-state: running;
+}
+
+@keyframes zoomIn {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(5);
+  }
+}
+
+span {
+  transition: color 1s;
 }
