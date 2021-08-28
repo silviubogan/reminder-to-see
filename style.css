@@ -19,5 +19,5 @@ div#wrapper {
   color: white;
   font-size: 80pt;
   width: fit-content;
-  box-sizing: content-box;
+  box-sizing: border-box;
 }
