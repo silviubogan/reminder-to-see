@@ -3,7 +3,7 @@ const { app, BrowserWindow, screen, ipcMain } = require('electron')
 const path = require('path')
 const chokidar = require('chokidar');
 
-const maxSecs = 5;
+const maxSecs = 15;
 let interval = null;
 let lastKeyboardUsage;
 const watcher = chokidar.watch("/home/silviub/logkeys.log");
@@ -14,7 +14,7 @@ const fn = () => {
   clearInterval(interval);
   interval = setInterval(() => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
-  }, maxSecs * 3 * 1000);
+  }, maxSecs * 1000);
 };
 
 fn();
@@ -38,6 +38,10 @@ watcher.on('change', () => {
 
 
 function createWindow() {
+  if (typeof lastKeyboardUsage === 'undefined') {
+    return;
+  }
+
   const d = new Date(lastKeyboardUsage);
   d.setSeconds(d.getSeconds() + maxSecs);
   // console.log("should not show popup???:", d < new Date());
@@ -50,12 +54,14 @@ function createWindow() {
     //   return;
     // }
 
+    // console.log('29.2.');
     const mainWindow = new BrowserWindow({
       webPreferences: {
         preload: path.join(__dirname, 'preload.js')
       },
       fullscreen: true,
       backgroundColor: 'black', skipTaskbar: true, alwaysOnTop: true,
+      frame: false
     })
 
     const pt = screen.getCursorScreenPoint();
@@ -93,7 +99,7 @@ app.whenReady().then(() => {
   app.on('activate', function () {
     // On macOS it's common to re-create a window in the app when the
     // dock icon is clicked and there are no other windows open.
-    if (BrowserWindow.getAllWindows().length === 0) createWindow()
+    // if (BrowserWindow.getAllWindows().length === 0) createWindow()
   })
 })
 
