@@ -22,6 +22,7 @@ div#wrapper {
   box-sizing: border-box;
   animation: 60s ease-in zoomIn;
   animation-play-state: running;
+  animation-fill-mode: both;
 }
 
 @keyframes zoomIn {

@@ -59,7 +59,7 @@ window.addEventListener("load", () => {
       spans[i].style.color = 'white';
     }
     for (let i = start + size1; i < start + size1 + size2; ++i) {
-      spans[i].style.color = 'darkblue';
+      spans[i].style.color = 'gray';
     }
     for (let i = start + size1 + size2; i < spans.length; ++i) {
       spans[i].style.color = 'white';
