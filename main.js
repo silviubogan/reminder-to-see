@@ -1,26 +1,29 @@
 // Modules to control application life and create native browser window
-const { app, BrowserWindow, screen, ipcMain } = require('electron')
+const { app, BrowserWindow, screen, powerMonitor } = require('electron')
 const path = require('path')
-const chokidar = require('chokidar');
+// const chokidar = require('chokidar');
 
-const maxSecs = 15;
-let interval = null;
-let lastKeyboardUsage;
-const watcher = chokidar.watch("/home/silviub/logkeys.log");
+const maxSecs = 5;
+// let interval = null;
+// let lastKeyboardUsage;
+// const watcher = chokidar.watch("/home/silviub/logkeys.log");
 
 const fn = () => {
-  lastKeyboardUsage = new Date();
+  // lastKeyboardUsage = new Date();
   // console.log("last keyboard usage:", lastKeyboardUsage.toISOString());
-  clearInterval(interval);
+  // clearInterval(interval);
   interval = setInterval(() => {
-    if (BrowserWindow.getAllWindows().length === 0) createWindow()
-  }, maxSecs * 1000);
+    if (powerMonitor.getSystemIdleTime() > maxSecs &&
+        BrowserWindow.getAllWindows().length === 0) {
+      createWindow();
+    }
+  }, 1000);
 };
 
 fn();
-watcher.on('change', () => {
-  fn();
-});
+// watcher.on('change', () => {
+//   fn();
+// });
 
 // let skipped = false;
 
@@ -38,15 +41,15 @@ watcher.on('change', () => {
 
 
 function createWindow() {
-  if (typeof lastKeyboardUsage === 'undefined') {
-    return;
-  }
+  // if (typeof lastKeyboardUsage === 'undefined') {
+  //   return;
+  // }
 
-  const d = new Date(lastKeyboardUsage);
-  d.setSeconds(d.getSeconds() + maxSecs);
-  // console.log("should not show popup???:", d < new Date());
-  // d.setSeconds(d.getSeconds() + 15);
-  if (d < new Date()) {
+  // const d = new Date(lastKeyboardUsage);
+  // d.setSeconds(d.getSeconds() + maxSecs);
+  // // console.log("should not show popup???:", d < new Date());
+  // // d.setSeconds(d.getSeconds() + 15);
+  // if (d < new Date()) {
     // if 15 secs have not passed yet since the last keyboard usage
     // } else {
     // if (lastKeyboardUsage) {
@@ -75,7 +78,7 @@ function createWindow() {
     // mainWindow.webContents.openDevTools({
     //   mode: "right"
     // })
-  }
+  // }
 }
 
 // // wait until ready event is fired
