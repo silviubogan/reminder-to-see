@@ -17,9 +17,7 @@
   "author": "GitHub",
   "license": "CC0-1.0",
   "devDependencies": {
-    "electron": "^13.1.8"
+    "electron": "14.0.0"
   },
-  "dependencies": {
-    "chokidar": "^3.5.2"
-  }
+  "dependencies": {}
 }
