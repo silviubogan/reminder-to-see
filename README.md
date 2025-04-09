@@ -1,3 +1,7 @@
+![Screen example](/docs/example-screen.png)
+
+Full screen reminder with beautifully animated text closeable by a click anywhere.
+
 # electron-quick-start
 
 **Clone and run for a quick way to see Electron in action.**
