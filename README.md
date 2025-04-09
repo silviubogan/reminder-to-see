@@ -1,6 +1,6 @@
 ![Screen example](/docs/example-screen.png)
 
-Full screen reminder with beautifully animated text closeable by a click anywhere.
+Full screen reminder with beautifully animated text closeable by a click anywhere. Only run `npm start` in the background. It should work in Windows too.
 
 # electron-quick-start
 
